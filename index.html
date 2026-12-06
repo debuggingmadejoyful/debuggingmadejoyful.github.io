@@ -74,8 +74,9 @@ footer { margin-top: 80px; padding-top: 24px; border-top: 1px solid var(--line);
 <header>
   <h1>Dovi Joel</h1>
   <p class="tag">Debugging Made Joyful</p>
-  <p class="lede">I build a siddur app, a piano visualiser called Orot, and a donor system for South African non-profits. Around those I write MCP servers and desktop tools for my own use. Some of this is open source. The rest is closed because I sell it or run it for other people.</p>
-  <nav class="links" aria-label="Profiles">
+  <p class="lede">Every day I build MCP servers and automations around Grok and Grok Bot. I also build a siddur app, a piano visualiser called Orot, and a donor system for South African non-profits. Around those I write MCP servers and desktop tools for my own use. Some of this is open source. The rest is closed because I sell it or run it for other people.</p>
+  <nav class="links" aria-label="Contact and profiles">
+    <a href="mailto:dovi@debuggingmadejoyful.tech">dovi@debuggingmadejoyful.tech</a>
     <a href="https://github.com/debuggingmadejoyful">GitHub</a>
     <a href="https://www.nuget.org/packages/DebuggingMadeJoyful.Aspire.Hosting.Dart">NuGet</a>
     <a href="https://orot.studio">orot.studio</a>
@@ -144,10 +145,10 @@ footer { margin-top: 80px; padding-top: 24px; border-top: 1px solid var(--line);
 </div>
 
 <h2>Working with Grok</h2>
-<p class="section-note">I use Grok daily and write the servers that connect it to the systems I work in. They are MCP servers, so any MCP client can use them. None of them calls the xAI API.</p>
+<p class="section-note">I use Grok daily and write the servers that connect it to the systems I work in. They plug into Grok through MCP, so any MCP client can use them.</p>
 <div class="grid">
 
-  <article>
+  <article id="whatsapp-mcp">
     <h3>whatsapp-mcp</h3>
     <p class="what">A WhatsApp MCP server in one Go binary.</p>
     <p>This is my fork of lharries/whatsapp-mcp. I rewrote it as a single Go binary, packaged it as a container with write tools off by default, and added a multi-tenant mode with OAuth, so one deployment serves several people with several accounts each.</p>
@@ -165,12 +166,32 @@ footer { margin-top: 80px; padding-top: 24px; border-top: 1px solid var(--line);
     <p class="actions"><a href="https://github.com/debuggingmadejoyful/mail-mcp">Source</a></p>
   </article>
 
-  <article>
+  <article id="xpm-mcp">
     <h3>xpm-mcp</h3>
     <p class="what">An MCP server for Xero Practice Manager, built for one accounting practice.</p>
     <p>It exposes jobs, time, costs, staff and tasks as MCP tools. After an update it reads the record back and reports an error if the API acknowledged the change and then ignored it. Deletes ask for confirmation through MCP elicitation.</p>
     <p>It also verifies webhooks from the practice's proposal tool and relays them to a Grok webhook trigger, which starts a Grok routine.</p>
     <ul class="meta"><li class="closed">Private</li><li>TypeScript</li><li>MCP</li></ul>
+  </article>
+
+</div>
+
+<h2>Grok Bot</h2>
+<div class="grid featured">
+
+  <article>
+    <h3>Day to day</h3>
+    <p class="what">Separate bots, each with its own job and its own memory.</p>
+    <p>A primary bot takes any request and routes it to the right one. The bots can message each other and share one skill library. I saved a shared writing-style skill, humanizer, so they write without AI tells.</p>
+    <ul>
+      <li>Bob is the personal assistant for my job as tech lead at ServCraft. It keeps track of what is relevant to me across Slack, Google Workspace mail, Jira and the company's self-hosted Forgejo, and it runs a Slack priority watch that flags anything urgent.</li>
+      <li>Steve, the scrum master, writes a standup summary every Monday, Wednesday and Friday at 08:45.</li>
+      <li>Charlie does DevOps monitoring. I also have ServCraft specialist agents for Grafana setup, the Kubernetes cluster, deeper incident write-ups, and coding from GitLab issues.</li>
+      <li>Mary Poppins is the family PA. It reads the household's WhatsApp and Outlook mail, sends a morning and an evening digest, and runs a working-hours check for anything urgent.</li>
+      <li>Deal Hunter finds genuine specials at South African retailers and calls out fake markdowns.</li>
+      <li>Scrooge focuses on turning my side projects into revenue. The Skunkworks is a newer R&amp;D bot, and there is a General Research bot.</li>
+    </ul>
+    <p>The bots connect through MCP to Slack, Gmail, Outlook, Google Calendar, Jira, GitLab, Notion, Wix and X, and they read WhatsApp through <a href="#whatsapp-mcp">whatsapp-mcp</a>. Routines run on a schedule or fire on events. <a href="#xpm-mcp">xpm-mcp</a> relays verified webhooks to a Grok webhook trigger, and I recently moved routines from polling onto event triggers wherever a trigger could see the change. <a href="#daily-digest">daily-digest</a> reads Grok CLI sessions. Sending email or messages always goes through a draft I approve.</p>
   </article>
 
 </div>
@@ -235,7 +256,7 @@ footer { margin-top: 80px; padding-top: 24px; border-top: 1px solid var(--line);
     <ul class="meta"><li class="closed">Private</li><li>Python</li></ul>
   </article>
 
-  <article>
+  <article id="daily-digest">
     <h3>daily-digest</h3>
     <p class="what">An end-of-day journal written from the machine's own records.</p>
     <p>It collects Grok CLI and Claude Code sessions, git activity, shell history and window focus, then summarises the day per project.</p>
