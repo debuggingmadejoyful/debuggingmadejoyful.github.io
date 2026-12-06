@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dovi Joel · Debugging Made Joyful</title>
+<meta name="description" content="Projects by Dovi Joel: a siddur app, Orot, Aura Donor Manager, MCP servers and open source tools.">
+<style>
+:root {
+  --bg: #fbfaf7;
+  --ink: #1c1b19;
+  --muted: #6a665f;
+  --line: #e2ded5;
+  --card: #ffffff;
+  --accent: #b4532a;
+  --open: #2f6f4f;
+  --closed: #6a665f;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #131210;
+    --ink: #efece6;
+    --muted: #a09b91;
+    --line: #2c2a26;
+    --card: #1a1917;
+    --accent: #e58a5c;
+    --open: #7cc49f;
+    --closed: #a09b91;
+  }
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body {
+  margin: 0;
+  color: var(--ink);
+  font: 17px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  text-rendering: optimizeLegibility;
+}
+main { max-width: 980px; margin: 0 auto; padding: 72px 24px 96px; }
+a { color: var(--accent); text-underline-offset: 0.18em; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+header h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); line-height: 1.05; margin: 0 0 8px; letter-spacing: -0.02em; }
+header .tag { color: var(--accent); font-weight: 600; margin: 0 0 24px; }
+header p.lede { font-size: 1.15rem; max-width: 62ch; margin: 0 0 20px; }
+nav.links { display: flex; flex-wrap: wrap; gap: 8px 20px; font-weight: 600; }
+h2 { font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin: 72px 0 8px; font-weight: 700; }
+p.section-note { color: var(--muted); max-width: 68ch; margin: 0 0 24px; }
+.grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.featured { grid-template-columns: 1fr; }
+.pairs { grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); }
+article {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 24px 26px;
+}
+article h3 { margin: 0 0 4px; font-size: 1.3rem; letter-spacing: -0.01em; }
+.featured article h3 { font-size: 1.6rem; }
+article .what { color: var(--muted); margin: 0 0 14px; }
+article p { margin: 0 0 12px; }
+article ul { margin: 0 0 14px; padding-left: 1.1em; }
+article li { margin-bottom: 6px; }
+.meta { display: flex; flex-wrap: wrap; gap: 6px 8px; margin: 14px 0 0; padding: 0; list-style: none; font-size: 0.82rem; }
+.meta li { border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; margin: 0; color: var(--muted); }
+.meta li.open { color: var(--open); border-color: currentColor; }
+.meta li.closed { color: var(--closed); }
+.actions { margin: 14px 0 0; display: flex; flex-wrap: wrap; gap: 6px 18px; font-weight: 600; }
+footer { margin-top: 80px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <h1>Dovi Joel</h1>
+  <p class="tag">Debugging Made Joyful</p>
+  <p class="lede">I build a siddur app, a piano visualiser called Orot, and a donor system for South African non-profits. Around those I write MCP servers and desktop tools for my own use. Some of this is open source. The rest is closed because I sell it or run it for other people.</p>
+  <nav class="links" aria-label="Profiles">
+    <a href="https://github.com/debuggingmadejoyful">GitHub</a>
+    <a href="https://www.nuget.org/packages/DebuggingMadeJoyful.Aspire.Hosting.Dart">NuGet</a>
+    <a href="https://orot.studio">orot.studio</a>
+  </nav>
+</header>
+
+<h2>Main projects</h2>
+<div class="grid featured">
+
+  <article>
+    <h3>Davening Made Joyful</h3>
+    <p class="what">An Android siddur that shows the right text for the day.</p>
+    <p>I am rebuilding AndDaaven, S. Popper's GPL siddur app for Android, which was last updated in 2013. The app works out the Hebrew date and the day's zmanim and shows the text for that day, so the reader does not have to skip or insert anything by hand.</p>
+    <ul>
+      <li>Every day-dependent decision reads one shared "liturgical today", which rolls over at sunset as the Hebrew date does.</li>
+      <li>The app handles the differences between Israel and the diaspora, and the reader can override every automatic choice in preferences.</li>
+      <li>The texts are JSON files generated from Sefaria. I read each text's licence from Sefaria's API and recorded it in an attribution file.</li>
+      <li>The Kotlin and Jetpack Compose app is the reference implementation. I am rewriting it in Flutter and checking the rewrite against it with a parity contract.</li>
+    </ul>
+    <p>Status: zmanim, the Hebrew calendar and day-dependent liturgy work. I have not released it on the Play Store yet.</p>
+    <ul class="meta">
+      <li class="open">GPL-2.0</li>
+      <li>Kotlin</li><li>Jetpack Compose</li><li>Flutter</li><li>Riverpod</li>
+    </ul>
+    <p class="actions">
+      <a href="https://github.com/debuggingmadejoyful/AndDaaven2">Source</a>
+      <a href="https://code.google.com/archive/p/anddaaven">Original AndDaaven</a>
+    </p>
+  </article>
+
+  <article>
+    <h3>Orot</h3>
+    <p class="what">A piano MIDI visualiser for streamers and piano teachers.</p>
+    <p>Orot draws falling notes live from a MIDI keyboard, sends them to OBS and exports finished videos. It is a paid desktop app for Windows, macOS and Linux, written in Rust.</p>
+    <ul>
+      <li>It renders on the GPU with wgpu, and themes change the look of the notes and keyboard.</li>
+      <li>It outputs through Spout on Windows and Syphon on macOS, so OBS receives the visual as a texture with its transparency.</li>
+      <li>It opens MIDI files as well as live input, records, and exports video through a bundled ffmpeg.</li>
+      <li>Telemetry is opt-in and uses a random install id. Opting out deletes the data.</li>
+    </ul>
+    <p>Status: the app and its landing page are live, and it can be bought on the site. Code signing and notarisation are in progress.</p>
+    <ul class="meta">
+      <li class="closed">Closed source</li>
+      <li>Rust</li><li>wgpu</li><li>winit</li><li>egui</li><li>midir</li>
+    </ul>
+    <p class="actions"><a href="https://orot.studio">orot.studio</a></p>
+  </article>
+
+  <article>
+    <h3>Aura Donor Manager</h3>
+    <p class="what">Donor management and SARS submissions for South African non-profits.</p>
+    <p>South African NPOs that issue Section 18A tax receipts have to report their donors to SARS. Aura keeps donors, donations and receipts in one place and produces the submission file.</p>
+    <ul>
+      <li>It is multi-tenant, and each organisation's data is isolated from the others.</li>
+      <li>It generates the IT3(d) pipe-delimited file to the SARS specification, including the ID number and Modulus-10 checks.</li>
+      <li>The SARS rules are in a core library with no database or web dependencies, so I can test them on their own.</li>
+      <li>Local development and observability run through .NET Aspire with OpenTelemetry and Grafana.</li>
+    </ul>
+    <p>Status: in active development. Scripted QA runs cover the customer, admin and sales roles.</p>
+    <ul class="meta">
+      <li class="closed">Closed source</li>
+      <li>.NET 10</li><li>ASP.NET Core</li><li>PostgreSQL</li><li>React 19</li><li>.NET Aspire</li>
+    </ul>
+  </article>
+
+</div>
+
+<h2>Working with Grok</h2>
+<p class="section-note">I use Grok daily and write the servers that connect it to the systems I work in. They are MCP servers, so any MCP client can use them. None of them calls the xAI API.</p>
+<div class="grid">
+
+  <article>
+    <h3>whatsapp-mcp</h3>
+    <p class="what">A WhatsApp MCP server in one Go binary.</p>
+    <p>This is my fork of lharries/whatsapp-mcp. I rewrote it as a single Go binary, packaged it as a container with write tools off by default, and added a multi-tenant mode with OAuth, so one deployment serves several people with several accounts each.</p>
+    <p>I froze the original Python server's output as a test oracle, so the rewrite keeps the same tool contract.</p>
+    <ul class="meta"><li class="open">MIT</li><li>Go</li><li>MCP</li><li>OAuth</li></ul>
+    <p class="actions"><a href="https://github.com/debuggingmadejoyful/whatsapp-mcp">Source</a></p>
+  </article>
+
+  <article>
+    <h3>mail-mcp</h3>
+    <p class="what">Several Gmail and Outlook accounts behind one sign-in.</p>
+    <p>Search and calendar tools query every connected account and merge the results newest first. If one account fails, the answer carries an error for that account and the results from the others. The server encrypts stored provider tokens and keeps write tools off until you switch them on.</p>
+    <p>Status: early. The provider tests pass against fake Gmail and Graph servers.</p>
+    <ul class="meta"><li class="open">MIT</li><li>Go</li><li>MCP</li><li>OAuth</li></ul>
+    <p class="actions"><a href="https://github.com/debuggingmadejoyful/mail-mcp">Source</a></p>
+  </article>
+
+  <article>
+    <h3>xpm-mcp</h3>
+    <p class="what">An MCP server for Xero Practice Manager, built for one accounting practice.</p>
+    <p>It exposes jobs, time, costs, staff and tasks as MCP tools. After an update it reads the record back and reports an error if the API acknowledged the change and then ignored it. Deletes ask for confirmation through MCP elicitation.</p>
+    <p>It also verifies webhooks from the practice's proposal tool and relays them to a Grok webhook trigger, which starts a Grok routine.</p>
+    <ul class="meta"><li class="closed">Private</li><li>TypeScript</li><li>MCP</li></ul>
+  </article>
+
+</div>
+
+<h2>Open source</h2>
+<div class="grid pairs">
+
+  <article>
+    <h3>Aspire.Hosting.Dart</h3>
+    <p class="what">Run Dart and Flutter apps inside .NET Aspire.</p>
+    <p>A NuGet package that adds Dart CLI, Flutter web and Flutter desktop apps to an Aspire app host. It puts hot reload and restart commands in the Aspire dashboard, configures OpenTelemetry, and supports service discovery.</p>
+    <ul class="meta"><li class="open">MIT</li><li>C#</li><li>.NET Aspire</li><li>Published on NuGet</li></ul>
+    <p class="actions">
+      <a href="https://github.com/debuggingmadejoyful/DebuggingMadeJoyful.Aspire.Hosting.Dart">Source</a>
+      <a href="https://www.nuget.org/packages/DebuggingMadeJoyful.Aspire.Hosting.Dart">NuGet</a>
+    </p>
+  </article>
+
+  <article>
+    <h3>Freightline</h3>
+    <p class="what">A transport sandbox game with a price-driven economy.</p>
+    <p>Freightline is in the spirit of Transport Tycoon. Industries and towns set prices from their own stock, and all income comes from moving goods from where they are cheap to where they are dear. The simulation is a deterministic library with no I/O, and a CLI and an isometric client drive it with commands.</p>
+    <p>Status: the headless economy works and the isometric client has a first cut.</p>
+    <ul class="meta"><li class="open">GPL-2.0</li><li>Rust</li></ul>
+    <p class="actions"><a href="https://github.com/debuggingmadejoyful/freightline">Source</a></p>
+  </article>
+
+  <article>
+    <h3>omarchy-keeper</h3>
+    <p class="what">A Keeper password picker for the Omarchy desktop.</p>
+    <p>A keyboard-driven picker that can also add and edit logins and produce TOTP codes. A background daemon keeps the Keeper CLI logged in, because a cold call takes about 8 seconds on a large vault. The plugin keeps copied secrets out of clipboard history and clears the clipboard after 45 seconds.</p>
+    <ul class="meta"><li class="open">MIT</li><li>QML</li><li>Bash</li><li>Python</li></ul>
+    <p class="actions"><a href="https://github.com/debuggingmadejoyful/omarchy-keeper">Source</a></p>
+  </article>
+
+  <article>
+    <h3>omarchy-daily-background</h3>
+    <p class="what">A new wallpaper every day for Omarchy.</p>
+    <p>It pulls the daily image from Bing, Wikimedia Commons or NASA APOD and keeps a thumbnail history, and the same script runs as a plain CLI for cron. The plugin treats provider responses as untrusted, and its tests run against a local server that misbehaves on purpose.</p>
+    <ul class="meta"><li class="open">MIT</li><li>QML</li><li>Bash</li></ul>
+    <p class="actions"><a href="https://github.com/debuggingmadejoyful/omarchy-daily-background">Source</a></p>
+  </article>
+
+  <article>
+    <h3>Net Limit</h3>
+    <p class="what">A network speed limiter in the Omarchy bar.</p>
+    <p>It caps download and upload speed on the active network interface. Left click picks the rates and right click turns the cap on or off.</p>
+    <p>The widget never runs as root. A small helper script shapes traffic with <code>tc</code> and cake, and a sudoers rule lets the widget call only that helper's <code>set</code> and <code>off</code> commands.</p>
+    <ul class="meta"><li class="open">MIT</li><li>QML</li><li>Bash</li></ul>
+    <p class="actions"><a href="https://github.com/debuggingmadejoyful/omarchy-netlimit">Source</a></p>
+  </article>
+
+</div>
+
+<h2>Smaller tools</h2>
+<div class="grid">
+
+  <article>
+    <h3>Earshot</h3>
+    <p class="what">Turns requests made out loud into task notifications.</p>
+    <p>Earshot listens at my desk in an open-plan office. Speech goes through Deepgram or local Whisper, an LLM picks out requests directed at me, and each one becomes a one-click task. It never stores audio.</p>
+    <ul class="meta"><li class="closed">Private</li><li>Python</li></ul>
+  </article>
+
+  <article>
+    <h3>daily-digest</h3>
+    <p class="what">An end-of-day journal written from the machine's own records.</p>
+    <p>It collects Grok CLI and Claude Code sessions, git activity, shell history and window focus, then summarises the day per project.</p>
+    <ul class="meta"><li class="closed">Private</li><li>Python</li></ul>
+  </article>
+
+  <article>
+    <h3>shiur-scribe</h3>
+    <p class="what">Transcripts of Torah lectures that improve with each review.</p>
+    <p>It transcribes with Deepgram and uses an LLM to correct the transcript against the lecture's handout. From my edits it learns how each speaker's Hebrew and Aramaic terms get misheard.</p>
+    <ul class="meta"><li class="closed">Private</li><li>Python</li></ul>
+  </article>
+
+</div>
+
+<footer>
+  <p>My public repositories are at <a href="https://github.com/debuggingmadejoyful">github.com/debuggingmadejoyful</a>.</p>
+</footer>
+
+</main>
+</body>
+</html>
